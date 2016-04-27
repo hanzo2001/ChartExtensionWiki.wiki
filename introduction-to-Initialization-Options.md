@@ -22,3 +22,15 @@ The number of elements in the columns must be the same as the number of elements
 
 A quick rundown of available options follows.
 
+- **chartOptions:** you may set any option available to a chart as described in the [google API](https://developers.google.com/chart/interactive/docs/). Avoid using the `explorer` option.
+- **firstTimeLoad:** _(consider changing this name)_ pass in the name of a known handler that will be run every time the chart is redrawn. The context will be set to the ***Wrap*** object which will grant access to everything.
+- **preprocesses** and **postprocesses:** pass in an array of objects that will reference a known preprocessor or postprocessor method with the following syntax:
+
+```javascript
+{
+    makeProc  : 'preprocessor_factory_name',
+    forColumn : number
+    params    : [array_of_params]
+}
+```
+
