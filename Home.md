@@ -8,9 +8,23 @@ It is safe to run this code inside a `jQuery` _onLoad_ handler `$(function(){ ..
 
 This wiki will attempt to document all the available options as well as the few features that exist on top of the original API. As a bonus, certain features can be added to the extension and configured through the options as well.
 
-## The Wrap
+An example of the usage:
 
-The whole process is wrapped inside a ***Wrap*** object that will be made available to event handlers and gives access to every feature the **google API** has to offer, with some caveats.
-
-There are actually two types of ***Wrap***, one being the very simple chart creator with one subset of features, the other is actually a wrapper for a whole [dashboard](https://developers.google.com/chart/interactive/docs/gallery/controls) with another subset of features.
-
+```javascript
+$('#dashboard').CreateChart({
+	chartType : 'AreaDashboard',
+	url : 'http://localhost/modularizedcharts/ajax.php',
+	params : {
+		action: 'hiredPersonnelByMonth'
+	},
+	rangeStack : true,
+	containerId : 'dashboard',
+	chartOptions : {
+		//width : 800,
+		height : 300
+	},
+	controlOptions : {
+		filter : 'Year/Month'
+	}
+})
+```
