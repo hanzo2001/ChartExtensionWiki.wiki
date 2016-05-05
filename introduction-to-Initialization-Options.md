@@ -33,3 +33,4 @@ A quick rundown of available options follows.
 }
 ```
 - **rangeStack:** a boolean option which when set to true will switch the initialization process to the special ***Wrap***. There are more details and requirements on another page.
+- **features:** and array of names of predefined features that you wish to add to a chart once it is drawn. For example, `responsiveness` can be added to a chart so long as it does not have a fixed width.
