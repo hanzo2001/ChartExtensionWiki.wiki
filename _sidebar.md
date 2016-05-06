@@ -1,2 +1,2 @@
-* [[Intro|Introduction]]
+* [[Intro|Home]]
 * More...
