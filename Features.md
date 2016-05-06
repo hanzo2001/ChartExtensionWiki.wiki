@@ -3,7 +3,7 @@
 Adding a feature is as simple as adding a new member function to the `Chart.features` object.
 
 ```javascript
-Chart.features['feature_name'] = function () {
+$.fn.Chart.features['feature_name'] = function () {
     /* the context is set to the Wrap instance
      * which gives access to every other feature
      */
