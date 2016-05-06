@@ -1,4 +1,4 @@
-* [[Intro|Home]]
+* [[Home|Home]]
 * [[Features|Features]]
 * More...
 * Internals
