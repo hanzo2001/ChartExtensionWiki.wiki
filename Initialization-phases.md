@@ -3,7 +3,7 @@ The creation of the chart is divided into many smaller pieces for easier mainten
 - **Initialization:** the wrapper configuration options are setup and the API loading and Data fetching are wrapped in promises.
 - **Fetch:** once the loading has finished successfully, a third promise is resolved and passed the data retrieved from the server.
 - **Setup:** every object from the API and the extension is initialized. This phase has various customization points: the **preprocessor**, the **postprocessor** and a **permanent events** assignment point. These will be discussed later.
-- **Finalize and draw:** this is the last step of the setup but it's where the first drawing occurs. The first _drawing_ is not to be confused with the _redrawing_ process which will be discussed later. Some important methods are attached on this phase, as well as every feature once the chart is drawn.
+- **Finalize and draw:** this is the last step of the setup but it's where the first drawing occurs. The first _drawing_ is not to be confused with the _redrawing_ process which will be discussed later. Some important methods are attached on this phase, as well as every [[feature|Features]] once the chart is drawn.
 
 The customization points allow for a fine tuning of the chart's interactivity, the data or both.
 
