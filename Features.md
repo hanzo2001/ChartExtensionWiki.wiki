@@ -33,6 +33,6 @@ The feature setup is handled during the **finalization phase** as soon as the ch
 Feature|Comment
 -------|-------
 `responsiveness`|The chart will resize and scale as long as it's dimensions are not fixed
-`removeRowOnSelect`|Adds functionality to the `select` event by removing a row of data from the `DataView` object and leaving behind a crumb to recall it back. When the last row is removed, the chart resets to its natural state. This feature only makes sense in the context of data 
-`removeColOnSelect`|Adds functionality to the `select` event by removing a column of data from the `DataView`. Once the last column is removed, the view is reset to its original state. No breadcrumbs are left behind (_yet_).
+`removeRowOnSelect`|Adds functionality to the `select` event by removing a row of data from the `DataView` object and leaving behind a crumb to recall it back. When the last row is removed, the chart resets to its natural state. This feature only makes sense in the context of data that is distributed [[in rows|Different Charts for Different Data]]
+`removeColOnSelect`|Adds functionality to the `select` event by removing a column of data from the `DataView`. Once the last column is removed, the view is reset to its original state. No breadcrumbs are left behind (_yet_). This feature can only be used in the context of charts that have data distributed [[in columns|Different Charts for Different Data]] and also have more than one column of data.
 `printableVersion`|Generates a link that will open a new tab with a printable version of the chart in its current state.
