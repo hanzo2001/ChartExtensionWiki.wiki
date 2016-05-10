@@ -5,24 +5,35 @@ The ***Wrap*** is an instance that holds all the parameters and objects that all
 There are actually two types of Wrap, one being the very simple chart creator with one subset of features, the other is actually a wrapper for a whole dashboard with another subset of features. Due to the fairly extreme differences between using a _dashboard_ and just drawing a _chart_, many compromises have to be taken into consideration.
 
 ### Prototype methods ###
+No matter what type of ***Wrap*** you are working with, they all have the same prototype interface
 
-Method | Signature | Description
--------|-----------|------------
-on | `function(event,object,handler)` | Attach a listener to an event permanently
-once | `function(event,object,handler)` | Attach a one-time listener to an event that will be immediately detached when triggered
-toggleRowDisplay | - | If called after a select event it will attempt to remove a row from the **DataView** and then `redraw` the chart
-toggleColDisplay | - | Like its sister function, will attempt to remove an entire column and then `redraw` the chart
-getSelectedRow | - | When called attempts to fetch the row index that were in a selected state
-getSelectedCol | - | When called attempts to fetch the column index that were in a selected state
+Method signature|Function
+----------------|--------
+changeType(type)|A quick method to swap the chart's type and redraw it. **Remember**, there are [[different charts for different data|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Different-Charts-for-Different-Data]], so don't mix what charts which expect data distributed in rows from those that expect it in columns.
+`getSelectedRow()`|if you are listening on a `select` event then you should call this method to find out what row was selected or null if none was selected
+`getSelectedCol()`|just like `getSelectedRow` but returns the selected column or null if none was selected
+`toggleResponsiveness(force)`|when called without a parameter it will only toggle the availability of the responsiveness feature. If the `force` parameter is passed then you can either force shutdown the feature or activate it if it was not already
+`refreshData(params)`|get data from the server, rebuild and repaint the whole chart with the new data leaving current options unchanged. With a timeout function it's possible to make the chart respond in _almost_ real time to changes to underlying data.
+`on(event, handler)`|shorthand method to attach permanent event listeners to a chart (or until the chart is cleared)
+`once(event, handler)`|shorthand method to attach a single one-time event listener that will detach itself once fired (or until the chart is cleared). Very handy for attaching listeners to the `ready` event
+`removeRow(index)`|removes a row from the **DataView** positioned at `index` and redraws the chart. When the last row is removed, the **DataView** is reset and all rows repopulate the chart. If the removed row has a label (ie: in **Pie** and **Donut** charts, rows are identified by their first column), then this function will return the label of the row and the underlying index to which it belongs: `{label:<string>, index:<number>}`. If there is no such index in the **DataView** it returns null
+`recoverRow(index)`|re-add a row on `index` that was removed previously removed with `removeRow`
+`resetRows()`|simply resets the **DataView** to hold and display all the rows again
+`removeColumn(index)`|removes a whole column of data from the **DataView** positioned at `index` and redraws the chart. When the last column is removed, the **DataView** is reset and all columns repopulate the chart. Internally, the ***Wrap*** will attempt to preserve the indexes of the `option.series` object (if configured) so the remaining column styles don't mutate wildly.
+`recoverColumn(index)`|an unused method that attempts to recover a column at `index` that was removed by `removeColumn`|This is a beta-feature that does not take into account the `option.series` object and is therefore considered incomplete.
+`resetColumns()`|simply resets the **DataView** to hold and display all the columns again
 
-### Extending the `prototype` ###
+The methods that operate on data columns are only allowed on charts that expect their data to be distributed in columns. 
 
-The `Wrap.prototype` can be easily extended as following:
+### Extending the prototype ###
+
+To extend the ***Wrap*** prototype there is a handy `extend`er on the `CreateChart` that is bound to `Wrap.prototype`.
 
 ```javascript
-$.fn.ChartExtension.extend({
-    methodName: function () {
-        // this points to a Wrap
+$.fn.CreateChart.extend({
+    methodName : function () {
+        var wrap = this;
+        /* methodBody */
     }
 });
 ```
@@ -35,10 +46,13 @@ The ***Wrap*** object allows access to every **Google API** object created. To b
 // for a simple chart
 wrap.chart = <google.visualization[chartType]>
 // for a special chart
-wrap.chart = <google.visualization.ChartWrapper>
+wrap.chart = <google.visualization.ChartWrapper.getChart()>
+// which in reality amounts to the same case as a simple chart
+wrap.chart = <google.visualization[chartType]>
+
 ```
 
-In the case of using the special wrapper, it may be required to access one of the chart, the control or the dashboard itself. In this case the following object is left exposed:
+In the case of using the special wrapper, it may be required to access one of the **ChartWrapper**, the **ControlWrapper** or the **Dashboard** itself. In this case the following object is left exposed:
 
 ```javascript
 wrap.wrapper = {
