@@ -21,4 +21,5 @@ A **Donut** is a pie with a `pieHole` in the middle:
 
 ### Limitations ###
 
-Neither **Pie** nor **Donut** charts are able to handle any [[feature|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Features]] that operates on columns
+ - Neither **Pie** nor **Donut** charts are able to handle any [[feature|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Features]] that operates on columns.
+ - These charts are not candidates for applying the [[Range Stack|https://github.com/hanzo2001/ChartExtensionWiki/wiki/The-Range-Stack]], they have no zooming capacity.
