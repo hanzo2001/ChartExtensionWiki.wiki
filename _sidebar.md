@@ -1,5 +1,6 @@
 * [[Home|Home]]
 * [[Features|Features]]
+* [[Initialization Options|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Initialization-Options]]
 * More...
 * Data processors
   - [[Preprocessors|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Preprocessing-Data]]
