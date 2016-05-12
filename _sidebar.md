@@ -1,11 +1,9 @@
 * [[Home|Home]]
 * [[Features|Features]]
 * [[Initialization Options|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Initialization-Options]]
-  - [[When Drawn|]]
-* More...
-* Data processors
   - [[Preprocessors|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Preprocessing-Data]]
   - [[Postprocessors|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Postprocessing-Data]]
+  - [[When Drawn|]]
 * [[Charts|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Different-Charts-for-Different-Data]]
   - [[Pie and Donut|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Pie-and-Donut]]
   - [[Bar and Column|]]
