@@ -40,4 +40,10 @@ Rows are expected to come in as arrays of values. The array of rows has to be pa
 
 ### Error Handling ###
 
-If there happens to be an HTTP error code, an error handler will present a user message.
+There is an error handler that will report on three kinds of exceptions. Once the exception is raised the initialization process is interrupted (a `promise` _fails_). A message will inform the user that something 
+
+Cause|Description
+-----|-----------
+Http error code|any HTTP code that is considered an error (`500`, `404`, etc) will raise a `BackendHttpErrorException`. The message will display the error code, the error string and the target URL.
+Json parser error|if the data coming in from the server is not well formed JSON, the parser will raise the exception. Any error thrown in PHP will also cause a **parser error** so this is message is cause for concern on behalf of the developer.
+Timeout error|if a timeout is defined in jQuery (there is none by default), then an exception is raised when the request time runs out.
