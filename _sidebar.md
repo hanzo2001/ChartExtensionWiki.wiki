@@ -8,6 +8,8 @@
   - [[Pie and Donut|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Pie-and-Donut]]
   - [[Bar and Column|]]
   - [[Line, Area and Combo|]]
+* [[The Backend|The Backend]]
+* [[The Wrap|The Wrap]]
 * Internals
   - [[Initialization Phases|Initialization Phases]]
   - [[Special Wrap|The Special Wrap]]
