@@ -9,7 +9,11 @@ $('#someId').CreateChart(optionsObject);
 It is safe to run this code inside a **jQuery** _onLoad_ handler:
 
 ```javascript
-$(function(){ ...code... })
+$(function(){
+    $('#id').CreateChart({
+        // options
+    });
+})
 ```
 
 This wiki will attempt to document all the available options as well as the few features that exist on top of the original API. As a bonus, certain features can be added to the extension and configured through the options as well.
