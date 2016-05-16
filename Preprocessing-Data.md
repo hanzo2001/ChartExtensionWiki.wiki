@@ -1,22 +1,34 @@
 ### Introduction ###
 
-When the data has been fetched from the backend and before it has touched any of the **Google API** objects, the possibility exists to massage the data (i.e.: change string data to Date objects, type changes, unit conversions, extending rows, etc). More than one preprocessor can be set up and each will be called in the order they are required
+When the data has been fetched from the backend and before it has touched any of the **Google API** objects, the possibility exists to _massage_ the data (i.e.: change string data to **Date** objects, type changes, unit conversions, extending rows, etc). More than one preprocessor can be set up and each will be called in the order the call-objects were configured
+
+```javascript
+// the call-object signature
+{
+    call : 'preprocessor_name',
+    params : [ /* array of parameters */ ]
+}
+```
 
 ### Using a preprocessor ###
 
-To invoke a preprocessor simply setup an object in the main options `preprocesses` array. The following example shows how to apply a preprocessor to change formatted `string` data into `Date` objects on column 2:
+To invoke a preprocessor simply setup an object in the main options `preprocesses` array. The following example shows how to apply a preprocessor to change formatted `string` data into `Date` objects on the third column:
 
 ```javascript
 $('#id').CreateChart({
     ...
     preprocesses : [
-        call : 'dateFrom_Y-M-D',
-        params : [2]
+        {
+            call : 'dateFrom_Y-M-D',
+            params : [2]
+        }
     ]
     ...
 });
+
+// the preprocessor has been previously defined
+$.fn.CreateChart.preprocessors['dateFrom_Y-M-D'] = function (columnIndex) { /* ... */ };`.
 ```
-The signature of the preprocessor is `function (columnIndex)`.
 
 ### Adding more preprocessors ###
 
