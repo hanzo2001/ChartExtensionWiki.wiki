@@ -4,7 +4,7 @@ The postprocessing phase does not work on raw data but on the **DataView** ([[do
 
 ### Applying a postprocessor ###
 
-Every processor, either `post` or `pre`, is invoked through an object with two members (`params` is optional):
+Every processor, either `post` or `pre`, is invoked through a call-object with two members (`params` is optional):
 
 ```javascript
 {
@@ -22,7 +22,7 @@ $.fn.CreateChart.postprocessors.<method_name>.apply(DataView, params);
 
 ### Adding a new postprocessor ###
 
-As with the preprocessors, a postprocessor is invoked in the same manner. Therefore, the definition of new postprocessors follows the same rules and can be accomplished as follows.
+As with the preprocessors, a postprocessor is defined in the same manner, it follows the same rules and can be accomplished as follows.
 
 ```javascript
 $.fn.CreateChart.postprocessors.<method_name> = function ( <params> ) {
