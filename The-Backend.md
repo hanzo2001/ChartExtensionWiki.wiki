@@ -18,8 +18,12 @@ The extension expects a **JSON** object with the following signature:
 
 ```javascript
 {
-    cols : [],
-    rows : [[], [], ...]
+    code : 200,
+    msg : 'success',
+    results : {
+        cols : [],
+        rows : [[], [], ...]
+    }
 }
 ```
 #### Columns ####
@@ -34,13 +38,37 @@ label|Yes|A label to be displayed for the column.
 id|Yes|An ID for the column.
 pattern|Yes|A number (or date) format string specifying how to display the column value.
 
-### Rows ###
+**Example:** this example documents itself
+
+```javascript
+cols : [
+    {role:'domain',type:'string',label:'Clients'},
+    {role:'data',type:'number',label:'Income'}
+]
+```
+
+#### Rows ####
 
 Rows are expected to come in as arrays of values. The array of rows has to be parseable by `DataTable.prototype.addRows(arrayOfRowObjects)` ([[docs|https://developers.google.com/chart/interactive/docs/reference#methods]]). The rowObjects can be simple arrays of values, and all arrays must have the same length.
 
+**Example:** this easy version shows how simple it is to put values directly into arrays that act as rows
+
+```javascript
+rows : [
+    [ 'Company A', 125000 ],
+    [ 'Company B', 1200 ],
+    [ 'Company C', 3412650 ],
+    [ 'Company D', 315084 ]
+]
+```
+
+There is a more complex version that exposes more features but it escapes the scope of this document. For more information see the [[docs|https://developers.google.com/chart/interactive/docs/reference#cell_object]] to understand **cell objects**.
+
 ### Error Handling ###
 
-There is an error handler that will report on three kinds of exceptions. Once the exception is raised the initialization process is interrupted (a `promise` _fails_). A message will inform the user that something 
+There is an error handler that will report on three kinds of exceptions. Once the exception is raised the initialization process is interrupted (a `promise` _fails_). A message will inform the user that something has happened.
+
+***some of this must be removed***
 
 Cause|Description
 -----|-----------
