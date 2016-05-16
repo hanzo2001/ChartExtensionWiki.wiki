@@ -4,6 +4,7 @@
   - [[Postprocessors|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Postprocessing-Data]]
   - [[Features|]]
   - [[When Drawn|]]
+  - [[The Range Stack|]]
 * [[Charts|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Different-Charts-for-Different-Data]]
   - [[Pie and Donut|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Pie-and-Donut]]
   - [[Bar and Column|]]
