@@ -44,6 +44,7 @@ The following setup attaches an event to a button that references a method on a 
 
 ```javascript
 $('#<id>').CreateChart({
+	...
 	whenDrawn : (function(){
 		var done = false;
 		return function () {
