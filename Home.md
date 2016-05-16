@@ -38,9 +38,6 @@ $('#dashboard').CreateChart({
 		}
 	},
 	// specific feature
-	rangeStack : true,
-	controlOptions : {
-		filterColumnLabel : 'Year/Month'
-	}
+	rangeStack : true
 })
 ```
