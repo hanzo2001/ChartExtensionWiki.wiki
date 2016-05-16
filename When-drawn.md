@@ -38,3 +38,22 @@ The last method call that fires, if configured, is the `whenDrawn` method from t
 - The chart is drawn and is processing a hardwired `ready` event
 - All `features` have been added
 
+### An example ###
+
+The following setup attaches an event to a button that references a method on a ***Wrap***. Because the event is only aware of the ***Wrap*** object (which will not change) we have to make sure that this function does not continue attaching the method over and over every time the ***Wrap*** has to be [[refinalized|Initialization-phases]].
+
+```javascript
+$('#<id>').CreateChart({
+	whenDrawn : (function(){
+		var done = false;
+		return function () {
+			var wrap = this;
+			if (done) {return;}
+			done = true;
+			$('#refresh').click(function(){
+				wrap.refreshData({action:'randomData'});
+			});
+		};
+	}())
+});
+```
