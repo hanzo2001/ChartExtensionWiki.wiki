@@ -3,14 +3,15 @@ Welcome to the wiki for documenting the **ChartExtension** options and extensibl
 The **ChartExtension** is a simple wrapper on top of the **Google Visualization API** ([[docs|https://developers.google.com/chart/interactive/docs/]]) to facilitate the generation of charts in one step. The extension lives and depends on **jQuery**, and, as such, it is easily initialized as so:
 
 ```javascript
-$('#someId').CreateChart(optionsObject);
+$('#<id>').CreateChart(optionsObject);
 ```
+**Limitation:** the selector has to target a single element that has an `id` attribute. The element targeted does not have to be a `<div>` but, for simplicity's sake, it's recommended.
 
 It is safe to run this code inside a **jQuery** _onLoad_ handler:
 
 ```javascript
 $(function(){
-    $('#id').CreateChart({
+    $('#<id>').CreateChart({
         // options
     });
 })
