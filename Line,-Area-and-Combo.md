@@ -25,3 +25,103 @@ $('#id').CreateChart({
 ```
 
 The series configuration will be preserved even when the `feature` for removing columns is in use.
+
+### Examples ###
+
+![LineChart](http://i22.photobucket.com/albums/b350/hanzo2000/Screen%20Shot%202016-05-17%20at%2016.21.58_zps3sydgpq3.png)
+
+```javascript
+$('#chart').TempBuddyChart({
+	chartType : 'LineChart',
+	url : url,
+	params : {
+		action: 'petVolume'
+	},
+	chartOptions : {
+		title: 'Pet Volume',
+		width: 800,
+		height: 350,
+		hAxis: {title: 'Time'},
+		vAxis: {title: 'Shriek power'},
+		colors: ['#a52714', '#097138']
+	},
+	features : ['printableVersion']
+});
+```
+
+![AreaChart](http://i22.photobucket.com/albums/b350/hanzo2000/Screen%20Shot%202016-05-17%20at%2017.15.58_zpsy74v87kg.png)
+
+```javascript
+$('#chart').TempBuddyChart({
+	chartType : 'AreaChart',
+	url : url,
+	params : {
+		action: 'cropYields'
+	},
+	chartOptions : {
+		title: 'Crop Yields',
+		width: 800,
+		height: 350,
+		isStacked: 'percent',
+		colors: ['#a52714', '#097138']
+	},
+	features : ['printableVersion']
+});
+```
+
+![ComboChart](http://i22.photobucket.com/albums/b350/hanzo2000/Screen%20Shot%202016-05-17%20at%2017.23.16_zpswtmd39du.png)
+
+```javascript
+$('#dashboard').TempBuddyChart({
+	chartType : 'ComboChart',
+	url : url,
+	params : {
+		action: 'hiredPersonnelByMonth'
+	},
+	rangeStack : {
+		printRange : function (range) {
+			return range.map(function(v){
+				return (v.getMonth()+1)+'/'+v.getFullYear()
+			}).join(' : ');
+		}
+	},
+	chartOptions : {
+		height : 300,
+		seriesType: 'line',
+		series: {
+			'0' : {color:'#34f'},
+			'2' : {color:'#f43'},
+			'1' : {type: 'area', color:'#fe4'},
+			'3' : {type: 'bars', color:'#7c4'},
+		}
+	},
+	preprocesses : [
+		{call:'dateFrom_Y-M-D', params:[0]}
+	],
+	postprocesses : [
+		{call:'addColumnSum', params:['Sum']},
+		{call:'addColumnAvg', params:['Average']}
+	],
+	features : [
+		'responsiveness',
+		'removeColOnSelect',
+		'removeRowOnSelect',
+		'printableVersion'
+	],
+	removedRowLabelFactory : function (date) {
+		return date.toDateString();
+	},
+	whenDrawn : (function(){
+		var events = false;
+		return function () {
+			var wrap = this;
+			if (!events) {
+				events = !events;
+				$('#refresh').click(function(){
+					wrap.refreshData({action:'randomData'});
+				});
+			}
+		};
+	}())
+});
+```
