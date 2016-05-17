@@ -49,3 +49,20 @@ $('#chart').TempBuddyChart({
 	features : ['removeRowOnSelect']
 });
 ```
+
+![DonutChart](http://i22.photobucket.com/albums/b350/hanzo2000/Screen%20Shot%202016-05-17%20at%2013.09.58_zpsqeadfv7k.png)
+
+```javascript
+$('#chart').TempBuddyChart({
+	chartType : 'DonutChart',
+	url : 'url',
+	params : {action: 'personnelByTitle'},
+	chartOptions : {
+		width: 500,
+		height : 400,
+		title: 'Employee distribution',
+		titlePosition: 'out'
+	},
+	features : ['printableVersion']
+});
+```
