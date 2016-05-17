@@ -20,7 +20,7 @@ Key|Description|Type
 The following describes the default values as they are defined in the constructor
 
 ```javascript
-WrapFactory.defaults.rangeStack = {
+$.fn.CreateChart.defaults.rangeStack = {
 	// detect changes larger than 1 day in miliseconds
 	epsilon: 86400000,
 	// [performance] ignore changes in the chart if they don't produce enough mutations
