@@ -21,5 +21,31 @@ A **Donut** is a pie with a `pieHole` in the middle:
 
 ### Limitations ###
 
- - Neither **Pie** nor **Donut** charts are able to handle any [[feature|https://github.com/hanzo2001/ChartExtensionWiki/wiki/Features]] that operates on columns.
- - These charts are not candidates for applying the [[Range Stack|https://github.com/hanzo2001/ChartExtensionWiki/wiki/The-Range-Stack]], they have no zooming capacity.
+ - Neither **Pie** nor **Donut** charts are able to handle any [[feature|Features]] that operates on columns.
+ - These charts are not candidates for applying the [[Range Stack|The Range Stack]], they have no zooming capacity.
+
+### Examples ###
+
+![PieCHart](http://i22.photobucket.com/albums/b350/hanzo2000/Screen%20Shot%202016-05-17%20at%2012.32.58_zpsgc2pyf7f.png)
+
+```javascript
+$('#chart').TempBuddyChart({
+	chartType : 'PieChart',
+	url : 'url',
+	params : {action: 'indianLangs'},
+	chartOptions : {
+		width: 600,
+		height : 300,
+		title: 'Indian Language Use',
+		pieSliceText: 'label',
+		sliceVisibilityThreshold : 0.002,
+		slices: {
+			4: {offset: 0.2},
+			12: {offset: 0.3},
+			14: {offset: 0.4},
+			15: {offset: 0.5}
+		}
+	},
+	features : ['removeRowOnSelect']
+});
+```
