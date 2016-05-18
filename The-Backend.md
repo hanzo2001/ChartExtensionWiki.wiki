@@ -68,10 +68,12 @@ There is a more complex version that exposes more features but it escapes the sc
 
 There is an error handler that will report on three kinds of exceptions. Once the exception is raised the initialization process is interrupted (a `promise` _fails_). A message will inform the user that something has happened.
 
-***some of this must be removed***
+***[for debugging purposes only] some of this must be removed***
 
 Cause|Description
 -----|-----------
-Http error code|any HTTP code that is considered an error (`500`, `404`, etc) will raise a `BackendHttpErrorException`. The message will display the error code, the error string and the target URL.
-Json parser error|if the data coming in from the server is not well formed JSON, the parser will raise the exception. Any error thrown in PHP will also cause a **parser error** so this is message is cause for concern on behalf of the developer.
-Timeout error|if a timeout is defined in jQuery (there is none by default), then an exception is raised when the request time runs out.
+`BackendHttpErrorException`|_[to be removed]_ any HTTP code that is considered an error (`500`, `404`, etc) will throw. The message will display the error code, the error string and the target URL.
+`BackendParserErrorException`|_[to be removed]_ if the data coming in from the server is not well formed JSON, the parser will raise the exception. Any error thrown in PHP will also cause a **parser error** so this is message is cause for concern on behalf of the backend developer.
+`BackendTimeoutException`|if a timeout for Ajax calls is defined in **jQuery** (there is none by default), then an exception is raised when the request time runs out.
+`DataSignatureException`|_[to be removed]_ _[only for debugging purposes]_ this will be thrown when the JSON object's signature returned from the backend does not meet the requirements.
+`DataCodeException`|this should be the only exception raised if everything is working correctly in the backend. The server may encounter a problem processing the request so this exception captures any message and code relayed back to the client.
