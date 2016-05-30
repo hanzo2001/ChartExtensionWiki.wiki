@@ -37,5 +37,5 @@ The context is set to the **DataView**, the `params` are optional but their orde
 
 Name|Signature|Description
 ----|---------|-----------
-addColumnSum|`function(label)`|Adds a new calculated column that computes the sum of every number element in a row. The `label` is an optional parameter
-addColumnAvg|`function(label)`|Adds a new calculated column that computes the average of every number element in a row. The `label` is an optional parameter
+addColumnSum|`function(label)`|Adds a new calculated column that computes the sum of every number element in a row. The `label` is an optional parameter. Do not combine with `addColumnAvg`.
+addColumnAvg|`function(label)`|Adds a new calculated column that computes the average of every number element in a row. The `label` is an optional parameter. Do not combine with `addColumnSum`.
