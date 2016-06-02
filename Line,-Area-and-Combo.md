@@ -99,6 +99,7 @@ $('#dashboard').TempBuddyChart({
 		{call:'dateFrom_Y-M-D', params:[0]}
 	],
 	postprocesses : [
+		// do not combine these two in production. Effects are additive
 		{call:'addColumnSum', params:['Sum']},
 		{call:'addColumnAvg', params:['Average']}
 	],
